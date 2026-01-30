@@ -1,0 +1,49 @@
+# California Housing Model Card
+# Version: 1.0
+# Date: 2024-05-22
+
+model_details:
+  name: "Housing Price Predictor"
+  development_date: "Mai 2024"
+  model_type: 
+    - "Linear Regression (Baseline)"
+    - "Decision Tree Regressor"
+  framework: "Scikit-learn"
+  intended_use: "Prédiction du prix médian des maisons en fonction de l'âge et du volume de pièces."
+
+data_lineage:
+  training_data: "California Housing Dataset (80% split)"
+  test_data: "California Housing Dataset (20% split)"
+  preprocessing_steps:
+    - "Suppression des valeurs manquantes (NaN) via dropna()"
+    - "Filtrage des colonnes : housing_median_age, total_rooms"
+    - "Normalisation optionnelle (StandardScaler pour la régression linéaire)"
+
+architecture:
+  model_1:
+    type: "LinearRegression"
+    description: "Modèle linéaire simple cherchant une relation directe."
+  model_2:
+    type: "DecisionTreeRegressor"
+    description: "Modèle non-linéaire basé sur la segmentation des données."
+
+hyperparameters:
+  decision_tree:
+    max_depth: 5
+    random_state: 42
+    selection_method: "Test manuel de profondeur (3, 5, 10) pour limiter l'overfitting."
+
+metrics:
+  evaluation_methods:
+    - "R2 Score (Coefficient de détermination)"
+    - "RMSE (Root Mean Squared Error)"
+  performance:
+    observation: "Le modèle Decision Tree surpasse la régression linéaire en capturant mieux les non-linéarités."
+
+limitations_and_bias:
+  features_limit: "Le modèle n'utilise que 2 variables, ignorant la localisation (GPS) et le revenu."
+  capping_effect: "Les prédictions sont biaisées par le plafonnement des prix à 500k$ dans les données d'entraînement."
+
+reproducibility:
+  environment: "Google Colab / Python 3.x"
+  seed: 42

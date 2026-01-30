@@ -1,0 +1,62 @@
+# California Housing Data Card
+# Version: 1.0
+# Date: 2024-05-22
+
+dataset_info:
+  name: "California Housing Prices"
+  domain: "Real Estate / Economics"
+  creation_date: "1990"
+  last_update: "2017 (Kaggle version)"
+  intended_usage: "Education, Regression Benchmarking"
+  license: "CC0: Public Domain"
+
+provenance:
+  source: "StatLib Repository / US Census Bureau"
+  collection_method: "1990 US Census data by block groups"
+  period_covered: "1990"
+  geographical_area: "California, USA"
+
+data_dictionary:
+  - column_name: "housing_median_age"
+    type: "float"
+    unit: "years"
+    range: [1, 52]
+    description: "Median age of a house within a block group"
+  
+  - column_name: "total_rooms"
+    type: "float"
+    unit: "count"
+    range: [2, 39320]
+    description: "Total number of rooms within a block group"
+  
+  - column_name: "median_house_value"
+    type: "float"
+    unit: "USD"
+    range: [14999, 500001]
+    description: "Median house value for households within a block group (Target)"
+
+data_quality:
+  missing_values:
+    status: "Present"
+    details: "Some missing values in 'total_bedrooms' (cleaned in preprocessing)"
+  
+  outliers:
+    status: "Detected"
+    details: "Median house value is capped at 500,001 USD, creating a synthetic peak"
+  
+  duplicates:
+    status: "None"
+    
+  biases:
+    - "Temporal bias: Data from 1990 does not reflect current market prices"
+    - "Capping bias: The target variable limit distorts the high-end predictions"
+
+statistics:
+  price_mean: 206855.8
+  price_median: 179700.0
+  correlation_analysis:
+    method: "Pearson"
+    strongest_predictor: "median_income (excluded in current model)"
+    observed_correlations:
+      total_rooms_to_price: "Moderate positive"
+      age_to_price: "Weak / Non-linear"
